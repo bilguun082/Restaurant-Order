@@ -14,26 +14,26 @@ export const MetricCard: React.FC<MetricCardProps> = ({
   variant = "neutral",
 }) => {
   const borderStyles = {
-    neutral: "border-slate-200",
-    success: "border-emerald-100",
-    warning: "border-amber-100",
+    neutral: "border-subtle",
+    success: "border-emerald-500/30",
+    warning: "border-brand-500/30",
   };
 
   const labelStyles = {
-    neutral: "text-slate-400",
+    neutral: "text-ink-muted",
     success: "text-emerald-600",
-    warning: "text-amber-600",
+    warning: "text-brand-600",
   };
 
   const valueStyles = {
-    neutral: "text-slate-900",
-    success: "text-emerald-700",
-    warning: "text-amber-700",
+    neutral: "text-ink",
+    success: "text-emerald-600",
+    warning: "text-brand-600",
   };
 
   return (
     <div
-      className={`bg-white p-4 rounded-2xl border ${borderStyles[variant]} shadow-sm flex items-center justify-between transition hover:shadow-md`}
+      className={`bg-surface p-4 rounded-2xl border ${borderStyles[variant]} shadow-sm flex items-center justify-between transition hover:shadow-md`}
     >
       <div>
         <span
@@ -41,11 +41,11 @@ export const MetricCard: React.FC<MetricCardProps> = ({
         >
           {label}
         </span>
-        <p className={`text-2xl font-black mt-1 ${valueStyles[variant]}`}>
+        <p className={`text-2xl font-black mt-1 tabular-nums ${valueStyles[variant]}`}>
           {value}
         </p>
       </div>
-      <div className="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center">
+      <div className="w-10 h-10 rounded-xl bg-surface-muted flex items-center justify-center">
         {icon}
       </div>
     </div>

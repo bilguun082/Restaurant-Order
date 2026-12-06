@@ -26,7 +26,7 @@ export const Select: React.FC<SelectProps> = ({
       {label && (
         <label
           htmlFor={selectId}
-          className="block text-xs font-semibold uppercase tracking-wider text-slate-500"
+          className="block text-xs font-semibold uppercase tracking-wider text-ink-muted"
         >
           {label}
         </label>
@@ -34,10 +34,10 @@ export const Select: React.FC<SelectProps> = ({
 
       <select
         id={selectId}
-        className={`w-full px-3.5 py-2 text-xs font-semibold rounded-xl border bg-white transition focus:outline-none focus:ring-2 focus:ring-amber-500/20 ${
+        className={`w-full px-3.5 py-2 text-xs font-semibold rounded-xl border bg-surface transition focus:outline-none focus:ring-2 focus:ring-brand-500/20 ${
           errorMessage
-            ? "border-rose-300 focus:border-rose-500 text-rose-900"
-            : "border-slate-300 focus:border-amber-500 text-slate-800"
+            ? "border-rose-400 focus:border-rose-500 text-rose-600"
+            : "border-subtle focus:border-brand-500 text-ink"
         } ${className}`}
         {...props}
       >
@@ -49,7 +49,7 @@ export const Select: React.FC<SelectProps> = ({
       </select>
 
       {errorMessage && (
-        <p className="text-[11px] text-rose-600 font-medium">{errorMessage}</p>
+        <p className="text-[11px] text-rose-500 font-medium">{errorMessage}</p>
       )}
     </div>
   );

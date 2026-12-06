@@ -23,14 +23,13 @@ export const Button: React.FC<ButtonProps> = ({
   disabled,
   ...props
 }) => {
-  // Variant mapping using Tailwind classes (avoids inline style objects)
   const variantStyles: Record<ButtonVariant, string> = {
-    primary: "bg-amber-600 hover:bg-amber-700 text-white shadow-sm shadow-amber-600/20 border-transparent",
-    secondary: "bg-slate-900 hover:bg-slate-800 text-white shadow-sm border-transparent",
+    primary: "bg-brand-600 hover:bg-brand-700 text-white shadow-sm shadow-brand-600/20 border-transparent",
+    secondary: "bg-ink hover:opacity-90 text-surface shadow-sm border-transparent",
     danger: "bg-rose-600 hover:bg-rose-700 text-white shadow-sm border-transparent",
     success: "bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm shadow-emerald-600/20 border-transparent",
-    outline: "bg-white hover:bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300 shadow-sm",
-    ghost: "bg-transparent hover:bg-slate-100 text-slate-600 hover:text-slate-900 border-transparent",
+    outline: "bg-surface hover:bg-surface-muted text-ink border-subtle shadow-sm",
+    ghost: "bg-transparent hover:bg-surface-muted text-ink-muted hover:text-ink border-transparent",
   };
 
   const sizeStyles: Record<ButtonSize, string> = {

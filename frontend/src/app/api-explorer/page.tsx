@@ -99,23 +99,23 @@ export default function ApiExplorerPage() {
     <div className="space-y-6">
       {/* Top Header */}
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+        <h1 className="text-2xl font-bold tracking-tight text-ink">
           API & GraphQL Interactive Explorer
         </h1>
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-ink-muted">
           Test and verify both GraphQL queries and REST CRUD endpoints directly against the Express backend
         </p>
       </div>
 
       {/* Mode Tabs */}
-      <div className="flex items-center gap-2 border-b border-slate-200">
+      <div className="flex items-center gap-2 border-b border-subtle">
         <button
           type="button"
           onClick={() => setActiveTab("graphql")}
           className={`px-4 py-2.5 text-xs font-bold transition border-b-2 ${
             activeTab === "graphql"
-              ? "border-amber-600 text-amber-600"
-              : "border-transparent text-slate-500 hover:text-slate-800"
+              ? "border-brand-600 text-brand-600"
+              : "border-transparent text-ink-muted hover:text-ink"
           }`}
         >
           GraphQL Query Tester (/graphql)
@@ -125,8 +125,8 @@ export default function ApiExplorerPage() {
           onClick={() => setActiveTab("rest")}
           className={`px-4 py-2.5 text-xs font-bold transition border-b-2 ${
             activeTab === "rest"
-              ? "border-amber-600 text-amber-600"
-              : "border-transparent text-slate-500 hover:text-slate-800"
+              ? "border-brand-600 text-brand-600"
+              : "border-transparent text-ink-muted hover:text-ink"
           }`}
         >
           REST API Tester (/api/...)
@@ -137,9 +137,9 @@ export default function ApiExplorerPage() {
       {activeTab === "graphql" && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           {/* Query Editor */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <div className="bg-surface rounded-2xl border border-subtle p-5 shadow-sm space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-700">
+              <span className="text-xs font-bold uppercase tracking-wider text-ink">
                 GraphQL Query Editor
               </span>
               <Button
@@ -157,11 +157,11 @@ export default function ApiExplorerPage() {
               rows={14}
               value={graphqlQuery}
               onChange={(e) => setGraphqlQuery(e.target.value)}
-              className="w-full p-3 font-mono text-xs text-slate-800 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500"
+              className="w-full p-3 font-mono text-xs text-ink bg-surface-muted/50 border border-subtle rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500"
             />
 
             <div className="flex items-center gap-2 pt-1">
-              <span className="text-[11px] text-slate-400 font-semibold">Presets:</span>
+              <span className="text-[11px] text-ink-muted font-semibold">Presets:</span>
               <button
                 type="button"
                 onClick={() =>
@@ -177,11 +177,11 @@ export default function ApiExplorerPage() {
   }
 }`)
                 }
-                className="text-[11px] text-amber-600 hover:underline font-semibold"
+                className="text-[11px] text-brand-600 hover:underline font-semibold"
               >
                 Foods
               </button>
-              <span className="text-slate-300">•</span>
+              <span className="text-subtle">•</span>
               <button
                 type="button"
                 onClick={() =>
@@ -194,11 +194,11 @@ export default function ApiExplorerPage() {
   }
 }`)
                 }
-                className="text-[11px] text-amber-600 hover:underline font-semibold"
+                className="text-[11px] text-brand-600 hover:underline font-semibold"
               >
                 Tables
               </button>
-              <span className="text-slate-300">•</span>
+              <span className="text-subtle">•</span>
               <button
                 type="button"
                 onClick={() =>
@@ -213,7 +213,7 @@ export default function ApiExplorerPage() {
   }
 }`)
                 }
-                className="text-[11px] text-amber-600 hover:underline font-semibold"
+                className="text-[11px] text-brand-600 hover:underline font-semibold"
               >
                 Orders
               </button>
@@ -244,9 +244,9 @@ export default function ApiExplorerPage() {
       {activeTab === "rest" && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           {/* Endpoint Form */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div className="bg-surface rounded-2xl border border-subtle p-5 shadow-sm space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-700">
+              <span className="text-xs font-bold uppercase tracking-wider text-ink">
                 REST Endpoint
               </span>
               <Button
@@ -264,7 +264,7 @@ export default function ApiExplorerPage() {
               <select
                 value={restMethod}
                 onChange={(e) => setRestMethod(e.target.value)}
-                className="px-3 py-2 border border-slate-300 rounded-xl text-xs font-bold bg-white focus:outline-none"
+                className="px-3 py-2 border border-subtle rounded-xl text-xs font-bold bg-surface text-ink focus:outline-none"
               >
                 <option value="GET">GET</option>
                 <option value="POST">POST</option>
@@ -278,13 +278,13 @@ export default function ApiExplorerPage() {
                 value={restEndpoint}
                 onChange={(e) => setRestEndpoint(e.target.value)}
                 placeholder="/api/foods"
-                className="flex-1 px-3.5 py-2 text-xs font-mono rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500/20"
+                className="flex-1 px-3.5 py-2 text-xs font-mono rounded-xl border border-subtle bg-surface text-ink focus:outline-none focus:ring-2 focus:ring-brand-500/20"
               />
             </div>
 
             {restMethod !== "GET" && (
               <div>
-                <label className="block text-xs font-semibold text-slate-500 mb-1">
+                <label className="block text-xs font-semibold text-ink-muted mb-1">
                   JSON Request Body:
                 </label>
                 <textarea
@@ -292,20 +292,20 @@ export default function ApiExplorerPage() {
                   value={restBody}
                   onChange={(e) => setRestBody(e.target.value)}
                   placeholder='{"name": "New Dish", "price": 12.5}'
-                  className="w-full p-3 font-mono text-xs text-slate-800 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none"
+                  className="w-full p-3 font-mono text-xs text-ink bg-surface-muted/50 border border-subtle rounded-xl focus:outline-none"
                 />
               </div>
             )}
 
-            <div className="pt-2 border-t border-slate-100 flex flex-wrap gap-2 text-[11px]">
-              <span className="text-slate-400 font-semibold">Quick Presets:</span>
+            <div className="pt-2 border-t border-subtle flex flex-wrap gap-2 text-[11px]">
+              <span className="text-ink-muted font-semibold">Quick Presets:</span>
               <button
                 type="button"
                 onClick={() => {
                   setRestEndpoint("/api/foods");
                   setRestMethod("GET");
                 }}
-                className="text-amber-600 font-semibold hover:underline"
+                className="text-brand-600 font-semibold hover:underline"
               >
                 GET /api/foods
               </button>
@@ -315,7 +315,7 @@ export default function ApiExplorerPage() {
                   setRestEndpoint("/api/orders");
                   setRestMethod("GET");
                 }}
-                className="text-amber-600 font-semibold hover:underline"
+                className="text-brand-600 font-semibold hover:underline"
               >
                 GET /api/orders
               </button>

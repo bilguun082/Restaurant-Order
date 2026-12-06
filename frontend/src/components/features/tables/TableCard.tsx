@@ -2,7 +2,7 @@
 
 import React from "react";
 import { Table } from "@/types";
-import { Users, ArrowUpRight } from "lucide-react";
+import { Users, ArrowUpRight, UserCheck } from "lucide-react";
 import { Badge } from "@/components/common/Badge";
 import { formatCurrency } from "@/utils/formatters";
 import { calculateTotalItemsCount } from "@/utils/calculations";
@@ -24,28 +24,36 @@ export const TableCard: React.FC<TableCardProps> = ({
 
   const activeOrder = table.orders && table.orders.length > 0 ? table.orders[0] : null;
 
-  // Semantic styling tokens based on table state
   const borderStyles = isOccupied
-    ? "border-amber-400 ring-2 ring-amber-400/20 bg-amber-50/20"
+    ? "border-amber-500/70 ring-2 ring-amber-500/15 bg-amber-500/[0.04]"
     : isAvailable
-    ? "border-emerald-200 hover:border-emerald-400 bg-white"
-    : "border-blue-200 hover:border-blue-400 bg-blue-50/20";
+    ? "border-emerald-500/35 hover:border-emerald-500/70 bg-surface"
+    : "border-blue-500/40 hover:border-blue-500/70 bg-blue-500/[0.04]";
+
+  const accentBarStyles = isOccupied
+    ? "bg-amber-500"
+    : isAvailable
+    ? "bg-emerald-500"
+    : "bg-blue-500";
 
   const badgeVariant = isOccupied ? "warning" : isAvailable ? "success" : "info";
 
   return (
     <div
       onClick={() => onSelectTable(table)}
-      className={`rounded-2xl border-2 p-5 shadow-sm transition-all duration-200 cursor-pointer hover:shadow-md hover:-translate-y-0.5 flex flex-col justify-between min-h-[220px] ${borderStyles}`}
+      className={`relative overflow-hidden rounded-2xl border-2 p-5 shadow-sm transition-all duration-200 cursor-pointer hover:shadow-lg hover:-translate-y-0.5 flex flex-col justify-between min-h-[225px] ${borderStyles}`}
     >
+      {/* Top status accent strip */}
+      <div className={`absolute inset-x-0 top-0 h-1 ${accentBarStyles}`} />
+
       {/* Top Header: Table Number & Status Badge */}
-      <div>
+      <div className="pt-1">
         <div className="flex items-start justify-between">
           <div>
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-widest block">
+            <span className="text-[11px] font-bold text-ink-muted uppercase tracking-widest block">
               Table
             </span>
-            <h3 className="text-3xl font-black text-slate-900 leading-none">
+            <h3 className="text-3xl font-black text-ink leading-none tabular-nums mt-0.5">
               {table.tableNumber}
             </h3>
           </div>
@@ -55,58 +63,59 @@ export const TableCard: React.FC<TableCardProps> = ({
           </Badge>
         </div>
 
-        <div className="flex items-center gap-1.5 text-xs text-slate-500 mt-2">
+        <div className="inline-flex items-center gap-1.5 text-xs text-ink-muted bg-surface-muted px-2.5 py-1 rounded-lg mt-3">
           <Users className="w-3.5 h-3.5" />
-          <span>Capacity: {table.capacity} guests</span>
+          <span className="font-medium">Seats {table.capacity}</span>
         </div>
       </div>
 
       {/* Middle Section: Active Order Details or Empty State */}
-      <div className="my-3 py-2 border-t border-slate-100">
+      <div className="my-3 py-2.5 border-t border-subtle">
         {isOccupied && activeOrder ? (
           <div className="space-y-1">
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-slate-700 truncate max-w-[130px]">
+            <div className="flex items-center justify-between text-xs gap-2">
+              <span className="font-semibold text-ink truncate flex items-center gap-1.5">
+                <UserCheck className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                 {activeOrder.guest?.name || "Walk-in Guest"}
               </span>
-              <span className="font-bold text-amber-700 text-sm">
+              <span className="font-extrabold text-amber-600 text-sm tabular-nums shrink-0">
                 {formatCurrency(activeOrder.totalAmount)}
               </span>
             </div>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-ink-muted">
               {calculateTotalItemsCount(activeOrder.items || [])} items ordered
             </p>
           </div>
         ) : isReserved ? (
           <div className="flex items-center justify-between">
-            <span className="text-xs text-blue-700 font-medium">Table is Reserved</span>
+            <span className="text-xs text-blue-600 font-medium">Table is Reserved</span>
             <button
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
                 onToggleStatus(table);
               }}
-              className="text-[11px] font-semibold text-blue-600 underline hover:text-blue-800"
+              className="text-[11px] font-semibold text-blue-600 underline hover:opacity-80"
             >
               Seat / Free
             </button>
           </div>
         ) : (
-          <div className="text-xs text-slate-400 italic">
+          <div className="text-xs text-ink-muted italic">
             Ready for walk-in or new order
           </div>
         )}
       </div>
 
       {/* Bottom CTA Action Bar */}
-      <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
+      <div className="pt-2 border-t border-subtle flex items-center justify-between">
         {isOccupied ? (
-          <span className="text-xs font-bold text-amber-700 flex items-center gap-1">
+          <span className="text-xs font-bold text-amber-600 flex items-center gap-1">
             View Bill & Settle
             <ArrowUpRight className="w-3.5 h-3.5" />
           </span>
         ) : (
-          <span className="text-xs font-bold text-emerald-700 flex items-center gap-1">
+          <span className="text-xs font-bold text-emerald-600 flex items-center gap-1">
             + Start Order
           </span>
         )}
@@ -118,7 +127,7 @@ export const TableCard: React.FC<TableCardProps> = ({
               e.stopPropagation();
               onToggleStatus(table);
             }}
-            className="text-[10px] text-slate-400 hover:text-slate-600 uppercase font-bold tracking-wider"
+            className="text-[10px] text-ink-muted hover:text-ink uppercase font-bold tracking-wider"
           >
             Set Reserved
           </button>

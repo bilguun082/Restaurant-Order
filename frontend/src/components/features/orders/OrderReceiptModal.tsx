@@ -49,57 +49,54 @@ export const OrderReceiptModal: React.FC<OrderReceiptModalProps> = ({
       maxWidth="md"
     >
       <div className="p-6 space-y-4 max-h-[70vh] overflow-y-auto">
-        {/* Printable Header */}
-        <div className="text-center border-b border-dashed border-slate-200 pb-4">
-          <h4 className="font-black text-lg tracking-tight text-slate-900">
+        <div className="text-center border-b border-dashed border-subtle pb-4">
+          <h4 className="font-black text-lg tracking-tight text-ink">
             TAVOLA RESTAURANT
           </h4>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <p className="text-xs text-ink-muted mt-0.5">
             Full-Stack POS & Table Ordering System
           </p>
-          <div className="mt-2 text-xs text-slate-500 flex justify-center gap-4">
-            <span>Table: <strong>#{order.table?.tableNumber}</strong></span>
-            <span>Guest: <strong>{order.guest?.name}</strong></span>
+          <div className="mt-2 text-xs text-ink-muted flex justify-center gap-4">
+            <span>Table: <strong className="text-ink">#{order.table?.tableNumber}</strong></span>
+            <span>Guest: <strong className="text-ink">{order.guest?.name}</strong></span>
           </div>
-          <span className="text-[11px] text-slate-400 block mt-1">
+          <span className="text-[11px] text-ink-muted block mt-1">
             {formatDateTime(order.createdAt)}
           </span>
         </div>
 
-        {/* Itemized list */}
-        <div className="space-y-2 border-b border-dashed border-slate-200 pb-4">
+        <div className="space-y-2 border-b border-dashed border-subtle pb-4">
           {order.items?.map((item) => (
             <div key={item.id} className="flex justify-between text-xs">
               <div>
-                <span className="font-semibold text-slate-800">
+                <span className="font-semibold text-ink">
                   {item.quantity}x {item.food?.name || "Dish"}
                 </span>
                 {item.notes && (
-                  <p className="text-[11px] text-slate-400 italic">
+                  <p className="text-[11px] text-ink-muted italic">
                     Note: {item.notes}
                   </p>
                 )}
               </div>
-              <span className="font-bold text-slate-900">
+              <span className="font-bold text-ink tabular-nums">
                 {formatCurrency(item.unitPrice * item.quantity)}
               </span>
             </div>
           ))}
         </div>
 
-        {/* Totals Breakdown */}
-        <div className="space-y-1.5 text-xs text-slate-600">
+        <div className="space-y-1.5 text-xs text-ink-muted">
           <div className="flex justify-between">
             <span>Subtotal:</span>
-            <span className="font-semibold">{formatCurrency(order.totalAmount)}</span>
+            <span className="font-semibold text-ink tabular-nums">{formatCurrency(order.totalAmount)}</span>
           </div>
           <div className="flex justify-between">
             <span>Tax (Included):</span>
-            <span className="font-semibold">{formatCurrency(0)}</span>
+            <span className="font-semibold text-ink tabular-nums">{formatCurrency(0)}</span>
           </div>
-          <div className="flex justify-between text-base font-black text-slate-900 pt-2 border-t border-slate-200">
+          <div className="flex justify-between text-base font-black text-ink pt-2 border-t border-subtle">
             <span>Total Due:</span>
-            <span>{formatCurrency(order.totalAmount)}</span>
+            <span className="tabular-nums">{formatCurrency(order.totalAmount)}</span>
           </div>
         </div>
 
@@ -110,8 +107,7 @@ export const OrderReceiptModal: React.FC<OrderReceiptModalProps> = ({
         </div>
       </div>
 
-      {/* Modal Actions */}
-      <div className="p-4 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-3">
+      <div className="p-4 bg-surface-muted/50 border-t border-subtle flex items-center justify-end gap-3">
         <Button
           type="button"
           variant="outline"

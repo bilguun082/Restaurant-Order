@@ -33,10 +33,10 @@ export const OrderHistoryTable: React.FC<OrderHistoryTableProps> = ({
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+    <div className="bg-surface rounded-2xl border border-subtle shadow-sm overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
-          <thead className="bg-slate-50/80 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider">
+          <thead className="bg-surface-muted/80 border-b border-subtle text-ink-muted font-bold uppercase tracking-wider">
             <tr>
               <th className="px-6 py-4">Order ID & Date</th>
               <th className="px-6 py-4">Table</th>
@@ -47,48 +47,48 @@ export const OrderHistoryTable: React.FC<OrderHistoryTableProps> = ({
               <th className="px-6 py-4 text-right">Receipt / Bill</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-subtle">
             {orders.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-6 py-12 text-center text-slate-400">
+                <td colSpan={7} className="px-6 py-12 text-center text-ink-muted">
                   No orders found matching this filter criteria.
                 </td>
               </tr>
             ) : (
               orders.map((order) => (
-                <tr key={order.id} className="hover:bg-slate-50/60 transition-colors">
+                <tr key={order.id} className="hover:bg-surface-muted/50 transition-colors">
                   <td className="px-6 py-4">
-                    <span className="font-mono font-bold text-slate-800 block">
+                    <span className="font-mono font-bold text-ink block">
                       #{order.id.slice(-6)}
                     </span>
-                    <span className="text-[11px] text-slate-400 flex items-center gap-1 mt-0.5">
+                    <span className="text-[11px] text-ink-muted flex items-center gap-1 mt-0.5">
                       <Calendar className="w-3 h-3" />
                       {formatDateTime(order.createdAt)}
                     </span>
                   </td>
 
                   <td className="px-6 py-4">
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 font-bold text-slate-800">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-muted font-bold text-ink">
                       Table {order.table?.tableNumber || "N/A"}
                     </span>
                   </td>
 
                   <td className="px-6 py-4">
-                    <span className="font-semibold text-slate-700 block">
+                    <span className="font-semibold text-ink block">
                       {order.guest?.name || "Walk-in Guest"}
                     </span>
                     {order.guest?.phone && (
-                      <span className="text-[11px] text-slate-400 block">
+                      <span className="text-[11px] text-ink-muted block">
                         {order.guest.phone}
                       </span>
                     )}
                   </td>
 
-                  <td className="px-6 py-4 font-medium text-slate-600">
+                  <td className="px-6 py-4 font-medium text-ink-muted tabular-nums">
                     {calculateTotalItemsCount(order.items || [])} items
                   </td>
 
-                  <td className="px-6 py-4 font-extrabold text-slate-900 text-sm">
+                  <td className="px-6 py-4 font-extrabold text-ink text-sm tabular-nums">
                     {formatCurrency(order.totalAmount)}
                   </td>
 
@@ -102,7 +102,7 @@ export const OrderHistoryTable: React.FC<OrderHistoryTableProps> = ({
                     <Button
                       size="sm"
                       variant="outline"
-                      leftIcon={<Receipt className="w-3.5 h-3.5 text-slate-400" />}
+                      leftIcon={<Receipt className="w-3.5 h-3.5 text-ink-muted" />}
                       onClick={() => onViewReceipt(order)}
                     >
                       View Bill

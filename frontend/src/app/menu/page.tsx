@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { Food } from "@/types";
-import { Plus, RefreshCw, AlertCircle } from "lucide-react";
+import { AlertCircle } from "lucide-react";
 import { useMenu } from "@/hooks/useMenu";
-import { Button } from "@/components/common/Button";
-import { FoodFilterBar } from "@/components/features/menu/FoodFilterBar";
+import { MenuHeaderTabs } from "@/components/features/menu/MenuHeaderTabs";
+import { MenuEditorialGrid } from "@/components/features/menu/MenuEditorialGrid";
 import { FoodTable } from "@/components/features/menu/FoodTable";
 import { FoodFormModal, FoodFormData } from "@/components/features/menu/FoodFormModal";
 import { apiService } from "@/services/api";
@@ -16,7 +16,6 @@ import { apiService } from "@/services/api";
  */
 export default function MenuManagementPage() {
   const {
-    foods,
     filteredFoods,
     categories,
     selectedCategory,
@@ -33,10 +32,10 @@ export default function MenuManagementPage() {
     handleDeleteFood,
   } = useMenu();
 
+  const [viewMode, setViewMode] = useState<"editorial" | "table">("editorial");
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [editingFood, setEditingFood] = useState<Food | null>(null);
 
-  // Submit handler for food creation or modification
   const handleSaveFood = async (data: FoodFormData) => {
     if (editingFood) {
       await apiService.updateFood(editingFood.id, data);
@@ -67,74 +66,54 @@ export default function MenuManagementPage() {
   };
 
   return (
-    <div className="space-y-6">
-      {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            Menu Management
-          </h1>
-          <p className="text-sm text-slate-500">
-            Manage food catalog, prices, categories, and real-time item availability
-          </p>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <Button
-            variant="outline"
-            size="sm"
-            isLoading={isLoading}
-            leftIcon={<RefreshCw className="w-3.5 h-3.5" />}
-            onClick={() => fetchMenuData()}
-          >
-            Refresh
-          </Button>
-
-          <Button
-            variant="primary"
-            size="md"
-            leftIcon={<Plus className="w-4 h-4" />}
-            onClick={handleOpenCreateModal}
-          >
-            Add New Food
-          </Button>
-        </div>
-      </div>
+    <div className="space-y-8">
+      {/* Editorial Header, Category Tabs, & Pill Filters */}
+      <MenuHeaderTabs
+        categories={categories}
+        selectedCategory={selectedCategory}
+        onCategoryChange={setSelectedCategory}
+        availabilityFilter={availabilityFilter}
+        onAvailabilityChange={setAvailabilityFilter}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+        viewMode={viewMode}
+        onViewModeChange={setViewMode}
+        isLoading={isLoading}
+        onRefresh={fetchMenuData}
+        onAddFood={handleOpenCreateModal}
+      />
 
       {/* Feedback Alert for Soft-Delete or Success */}
       {feedbackMessage && (
-        <div className="p-3 bg-amber-50 border border-amber-200 text-amber-800 rounded-xl text-xs flex items-center gap-2 animate-in fade-in font-medium">
+        <div className="p-3 bg-brand-50 border border-brand-200 text-brand-700 rounded-xl text-xs flex items-center gap-2 animate-in fade-in font-medium">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{feedbackMessage}</span>
         </div>
       )}
 
       {errorMessage && (
-        <div className="p-3 bg-rose-50 border border-rose-200 text-rose-700 rounded-xl text-xs flex items-center gap-2 font-medium">
+        <div className="p-3 bg-rose-500/10 border border-rose-500/25 text-rose-600 rounded-xl text-xs flex items-center gap-2 font-medium">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{errorMessage}</span>
         </div>
       )}
 
-      {/* Filter and Search Bar */}
-      <FoodFilterBar
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-        categories={categories}
-        selectedCategory={selectedCategory}
-        onCategoryChange={setSelectedCategory}
-        availabilityFilter={availabilityFilter}
-        onAvailabilityChange={setAvailabilityFilter}
-        totalCount={foods.length}
-      />
-
-      {/* Presentational Food Items Table */}
-      <FoodTable
-        foods={filteredFoods}
-        onToggleAvailability={handleToggleAvailability}
-        onEditFood={handleOpenEditModal}
-        onDeleteFood={handleConfirmDelete}
-      />
+      {/* Primary Editorial Menu Grid or Compact Table View */}
+      {viewMode === "editorial" ? (
+        <MenuEditorialGrid
+          foods={filteredFoods}
+          onToggleAvailability={handleToggleAvailability}
+          onEditFood={handleOpenEditModal}
+          onDeleteFood={handleConfirmDelete}
+        />
+      ) : (
+        <FoodTable
+          foods={filteredFoods}
+          onToggleAvailability={handleToggleAvailability}
+          onEditFood={handleOpenEditModal}
+          onDeleteFood={handleConfirmDelete}
+        />
+      )}
 
       {/* Add / Edit Food Modal */}
       <FoodFormModal

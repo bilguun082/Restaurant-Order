@@ -39,8 +39,7 @@ export const FoodFilterBar: React.FC<FoodFilterBarProps> = ({
   ];
 
   return (
-    <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
-      {/* Search Input */}
+    <div className="bg-surface p-4 rounded-2xl border border-subtle shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div className="flex-1 max-w-md">
         <Input
           placeholder="Search dishes or categories..."
@@ -50,7 +49,6 @@ export const FoodFilterBar: React.FC<FoodFilterBarProps> = ({
         />
       </div>
 
-      {/* Category and Availability Filters */}
       <div className="flex items-center gap-3">
         <div className="w-48">
           <Select

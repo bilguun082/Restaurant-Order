@@ -19,24 +19,24 @@ export const Badge: React.FC<BadgeProps> = ({
 }) => {
   const variantStyles: Record<BadgeVariant, { container: string; dot: string }> = {
     success: {
-      container: "bg-emerald-50 text-emerald-700 border-emerald-200",
+      container: "bg-emerald-500/10 text-emerald-600 border-emerald-500/25",
       dot: "bg-emerald-500",
     },
     warning: {
-      container: "bg-amber-50 text-amber-800 border-amber-200",
+      container: "bg-amber-500/15 text-amber-600 border-amber-500/30",
       dot: "bg-amber-500",
     },
     info: {
-      container: "bg-blue-50 text-blue-700 border-blue-200",
+      container: "bg-blue-500/10 text-blue-600 border-blue-500/25",
       dot: "bg-blue-500",
     },
     danger: {
-      container: "bg-rose-50 text-rose-700 border-rose-200",
+      container: "bg-rose-500/10 text-rose-600 border-rose-500/25",
       dot: "bg-rose-500",
     },
     neutral: {
-      container: "bg-slate-100 text-slate-700 border-slate-200",
-      dot: "bg-slate-400",
+      container: "bg-surface-muted text-ink-muted border-subtle",
+      dot: "bg-ink-muted",
     },
   };
 

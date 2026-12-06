@@ -89,10 +89,10 @@ export default function DashboardPage() {
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-bold tracking-tight text-ink">
             Table Floor Dashboard
           </h1>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-ink-muted">
             Real-time table occupancy, active orders, and fast bill settlement
           </p>
         </div>

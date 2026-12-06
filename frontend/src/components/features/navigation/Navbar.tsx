@@ -3,16 +3,17 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { 
-  UtensilsCrossed, 
-  LayoutDashboard, 
-  BookOpen, 
-  Receipt, 
-  Code2, 
-  CheckCircle2, 
-  AlertCircle 
+import {
+  UtensilsCrossed,
+  LayoutDashboard,
+  BookOpen,
+  Receipt,
+  Code2,
+  CheckCircle2,
+  AlertCircle,
 } from "lucide-react";
 import { useBackendHealth } from "@/hooks/useBackendHealth";
+import { ThemeSwitcher } from "./ThemeSwitcher";
 
 export interface NavItem {
   label: string;
@@ -32,19 +33,19 @@ export const Navbar: React.FC = () => {
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <header className="sticky top-0 z-40 bg-surface/90 backdrop-blur-md border-b border-subtle transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Brand Logo */}
           <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-600 to-amber-400 flex items-center justify-center text-white shadow-md shadow-amber-500/20 group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-brand-500 flex items-center justify-center text-white shadow-md shadow-brand-500/25 group-hover:scale-105 transition-transform">
               <UtensilsCrossed className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-lg font-bold tracking-tight text-slate-900 block leading-tight">
-                Tavola<span className="text-amber-600">POS</span>
+              <span className="text-lg font-bold tracking-tight text-ink block leading-tight">
+                Tavola<span className="text-brand-600">POS</span>
               </span>
-              <span className="text-xs text-slate-500 block">Restaurant Ordering System</span>
+              <span className="text-xs text-ink-muted block">Restaurant Ordering System</span>
             </div>
           </Link>
 
@@ -57,35 +58,37 @@ export const Navbar: React.FC = () => {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium transition-colors ${
                     isActive
-                      ? "bg-amber-50 text-amber-700 font-semibold"
-                      : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                      ? "bg-brand-50 text-brand-700 font-semibold"
+                      : "text-ink-muted hover:text-ink hover:bg-surface-muted"
                   }`}
                 >
-                  <Icon className={`w-4 h-4 ${isActive ? "text-amber-600" : "text-slate-400"}`} />
+                  <Icon className={`w-4 h-4 ${isActive ? "text-brand-600" : "text-ink-muted"}`} />
                   {item.label}
                 </Link>
               );
             })}
           </nav>
 
-          {/* System Health Status Indicator */}
-          <div className="flex items-center gap-2 text-xs">
+          {/* Right Controls: Palette Switcher & Health Status */}
+          <div className="flex items-center gap-2.5 text-xs">
+            <ThemeSwitcher />
+
             {isOnline === null ? (
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 font-medium">
-                <span className="w-2 h-2 rounded-full bg-slate-400 animate-pulse" />
-                Connecting...
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-surface-muted text-ink-muted font-medium">
+                <span className="w-2 h-2 rounded-full bg-ink-muted animate-pulse" />
+                <span className="hidden sm:inline">Connecting...</span>
               </span>
             ) : isOnline ? (
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-medium border border-emerald-200/60">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                API & DB Online
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-emerald-500/10 text-emerald-600 font-medium border border-emerald-500/20">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">API & DB Online</span>
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 font-medium border border-rose-200/60">
-                <AlertCircle className="w-3.5 h-3.5 text-rose-600" />
-                API Offline (:4000)
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-rose-500/10 text-rose-600 font-medium border border-rose-500/20">
+                <AlertCircle className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">API Offline (:4000)</span>
               </span>
             )}
           </div>
@@ -93,7 +96,7 @@ export const Navbar: React.FC = () => {
       </div>
 
       {/* Mobile Navigation */}
-      <div className="md:hidden flex border-t border-slate-100 px-2 py-1.5 bg-slate-50 overflow-x-auto">
+      <div className="md:hidden flex border-t border-subtle px-2 py-1.5 bg-surface-muted overflow-x-auto">
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = pathname === item.href;
@@ -101,8 +104,8 @@ export const Navbar: React.FC = () => {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex-1 min-w-[90px] flex flex-col items-center justify-center py-1.5 px-2 rounded-md text-xs font-medium ${
-                isActive ? "text-amber-700 bg-amber-100/60 font-semibold" : "text-slate-600"
+              className={`flex-1 min-w-[90px] flex flex-col items-center justify-center py-1.5 px-2 rounded-lg text-xs font-medium ${
+                isActive ? "text-brand-700 bg-brand-50 font-semibold" : "text-ink-muted"
               }`}
             >
               <Icon className="w-4 h-4 mb-0.5" />

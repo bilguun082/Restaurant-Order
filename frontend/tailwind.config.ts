@@ -9,13 +9,19 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        app: "rgb(var(--bg-app) / <alpha-value>)",
+        surface: "rgb(var(--bg-surface) / <alpha-value>)",
+        "surface-muted": "rgb(var(--bg-surface-muted) / <alpha-value>)",
+        subtle: "rgb(var(--border-subtle) / <alpha-value>)",
+        ink: "rgb(var(--text-primary) / <alpha-value>)",
+        "ink-muted": "rgb(var(--text-secondary) / <alpha-value>)",
         brand: {
-          50: "#fffbeb",
-          100: "#fef3c7",
-          200: "#fde68a",
-          500: "#f59e0b",
-          600: "#d97706",
-          700: "#b45309",
+          50: "rgb(var(--brand-50) / <alpha-value>)",
+          100: "rgb(var(--brand-100) / <alpha-value>)",
+          200: "rgb(var(--brand-200) / <alpha-value>)",
+          500: "rgb(var(--brand-500) / <alpha-value>)",
+          600: "rgb(var(--brand-600) / <alpha-value>)",
+          700: "rgb(var(--brand-700) / <alpha-value>)",
         },
       },
     },

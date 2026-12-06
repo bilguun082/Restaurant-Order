@@ -40,10 +40,10 @@ export default function OrdersPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-bold tracking-tight text-ink">
             Order History & Bills
           </h1>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-ink-muted">
             Comprehensive history of all dine-in bills, receipts, and order states
           </p>
         </div>
@@ -67,7 +67,7 @@ export default function OrdersPage() {
       )}
 
       {/* Search and Status Tabs Toolbar */}
-      <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-surface p-4 rounded-2xl border border-subtle shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex-1 max-w-md">
           <Input
             placeholder="Search by Guest, Table number, or Order ID..."
@@ -86,8 +86,8 @@ export default function OrdersPage() {
               onClick={() => setSelectedStatus(tab.value)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition ${
                 selectedStatus === tab.value
-                  ? "bg-slate-900 text-white shadow-sm"
-                  : "bg-slate-50 text-slate-600 hover:bg-slate-100"
+                  ? "bg-brand-600 text-white shadow-sm"
+                  : "bg-surface-muted text-ink-muted hover:text-ink"
               }`}
             >
               {tab.label}

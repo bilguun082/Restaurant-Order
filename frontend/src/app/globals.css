@@ -3,13 +3,94 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --background: 240 10% 98%;
-    --foreground: 222 47% 11%;
+  /* Default Theme: Warm Bistro */
+  :root,
+  [data-theme="warm-bistro"] {
+    color-scheme: light;
+    --bg-app: 248 250 252;
+    --bg-surface: 255 255 255;
+    --bg-surface-muted: 241 245 249;
+    --border-subtle: 226 232 240;
+    --text-primary: 15 23 42;
+    --text-secondary: 100 116 139;
+    --brand-50: 255 251 235;
+    --brand-100: 254 243 199;
+    --brand-200: 253 230 138;
+    --brand-500: 245 158 11;
+    --brand-600: 217 119 6;
+    --brand-700: 180 83 9;
   }
-  
+
+  /* Theme 2: Mediterranean Olive */
+  [data-theme="mediterranean-olive"] {
+    color-scheme: light;
+    --bg-app: 250 249 245;
+    --bg-surface: 255 255 255;
+    --bg-surface-muted: 243 241 234;
+    --border-subtle: 229 225 214;
+    --text-primary: 28 25 23;
+    --text-secondary: 120 113 108;
+    --brand-50: 247 254 231;
+    --brand-100: 236 252 203;
+    --brand-200: 217 249 157;
+    --brand-500: 101 163 13;
+    --brand-600: 77 124 15;
+    --brand-700: 63 98 18;
+  }
+
+  /* Theme 3: Crimson Steakhouse */
+  [data-theme="crimson-steakhouse"] {
+    color-scheme: light;
+    --bg-app: 253 251 250;
+    --bg-surface: 255 255 255;
+    --bg-surface-muted: 246 242 242;
+    --border-subtle: 235 227 227;
+    --text-primary: 24 24 27;
+    --text-secondary: 113 113 122;
+    --brand-50: 255 241 242;
+    --brand-100: 255 228 230;
+    --brand-200: 254 205 211;
+    --brand-500: 225 29 72;
+    --brand-600: 190 18 60;
+    --brand-700: 159 18 57;
+  }
+
+  /* Theme 4: Coastal Slate & Teal */
+  [data-theme="coastal-teal"] {
+    color-scheme: light;
+    --bg-app: 244 248 250;
+    --bg-surface: 255 255 255;
+    --bg-surface-muted: 236 243 246;
+    --border-subtle: 214 228 234;
+    --text-primary: 15 23 42;
+    --text-secondary: 82 101 120;
+    --brand-50: 240 253 250;
+    --brand-100: 204 251 241;
+    --brand-200: 153 246 228;
+    --brand-500: 20 184 166;
+    --brand-600: 13 148 136;
+    --brand-700: 15 118 110;
+  }
+
+  /* Theme 5: Midnight Lounge (Dark Mode) */
+  [data-theme="midnight-lounge"] {
+    color-scheme: dark;
+    --bg-app: 11 15 25;
+    --bg-surface: 17 24 39;
+    --bg-surface-muted: 30 41 59;
+    --border-subtle: 51 65 85;
+    --text-primary: 248 250 252;
+    --text-secondary: 148 163 184;
+    --brand-50: 69 26 3;
+    --brand-100: 120 53 15;
+    --brand-200: 146 64 14;
+    --brand-500: 245 158 11;
+    --brand-600: 217 119 6;
+    --brand-700: 251 191 36;
+  }
+
   body {
-    @apply bg-slate-50 text-slate-900 antialiased min-h-screen selection:bg-amber-100 selection:text-amber-900;
+    @apply bg-app text-ink antialiased min-h-screen transition-colors duration-200;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
 }
@@ -23,9 +104,9 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: rgb(var(--border-subtle));
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: rgb(var(--text-secondary));
 }

@@ -18,18 +18,18 @@ export const TableGrid: React.FC<TableGridProps> = ({
   return (
     <div className="space-y-4">
       {/* Visual Status Legend */}
-      <div className="flex items-center gap-4 text-xs font-medium text-slate-600 px-1">
+      <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-ink-muted px-1">
         <span className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded-full bg-emerald-500 shadow-sm shadow-emerald-500/50" />
-          Green = Available
+          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-sm shadow-emerald-500/50" />
+          Available
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded-full bg-amber-500 shadow-sm shadow-amber-500/50" />
-          Orange = Occupied
+          <span className="w-2.5 h-2.5 rounded-full bg-amber-500 shadow-sm shadow-amber-500/50" />
+          Occupied
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded-full bg-blue-500 shadow-sm shadow-blue-500/50" />
-          Blue = Reserved
+          <span className="w-2.5 h-2.5 rounded-full bg-blue-500 shadow-sm shadow-blue-500/50" />
+          Reserved
         </span>
       </div>
 

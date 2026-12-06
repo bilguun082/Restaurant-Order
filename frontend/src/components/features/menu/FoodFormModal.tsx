@@ -36,7 +36,6 @@ export const FoodFormModal: React.FC<FoodFormModalProps> = ({
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  // Sync state with incoming food prop or reset
   useEffect(() => {
     if (food) {
       setName(food.name);
@@ -103,7 +102,7 @@ export const FoodFormModal: React.FC<FoodFormModalProps> = ({
     >
       <form onSubmit={handleSubmit} className="p-6 space-y-4">
         {errorMessage && (
-          <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-rose-700 text-xs font-medium">
+          <div className="p-3 bg-rose-500/10 border border-rose-500/25 rounded-xl text-rose-600 text-xs font-medium">
             {errorMessage}
           </div>
         )}
@@ -143,15 +142,15 @@ export const FoodFormModal: React.FC<FoodFormModalProps> = ({
               type="checkbox"
               checked={isAvailable}
               onChange={(e) => setIsAvailable(e.target.checked)}
-              className="w-4 h-4 rounded border-slate-300 text-amber-600 focus:ring-amber-500 cursor-pointer"
+              className="w-4 h-4 rounded border-subtle accent-brand-600 cursor-pointer"
             />
-            <span className="text-sm font-medium text-slate-700">
+            <span className="text-sm font-medium text-ink">
               Item is available for ordering
             </span>
           </label>
         </div>
 
-        <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
+        <div className="flex items-center justify-end gap-3 pt-4 border-t border-subtle">
           <Button type="button" variant="outline" onClick={onClose}>
             Cancel
           </Button>
