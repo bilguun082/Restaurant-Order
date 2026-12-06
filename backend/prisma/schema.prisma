@@ -1,0 +1,87 @@
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum TableStatus {
+  available
+  occupied
+  reserved
+}
+
+enum OrderStatus {
+  open
+  in_progress
+  completed
+  cancelled
+}
+
+model Category {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  name        String   @unique
+  description String?
+  foods       Food[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Food {
+  id          String      @id @default(auto()) @map("_id") @db.ObjectId
+  categoryId  String      @db.ObjectId
+  category    Category    @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  name        String
+  price       Float
+  isAvailable Boolean     @default(true)
+  orderItems  OrderItem[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+model Table {
+  id          String      @id @default(auto()) @map("_id") @db.ObjectId
+  tableNumber Int         @unique
+  capacity    Int
+  status      TableStatus @default(available)
+  orders      Order[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+model Guest {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  name      String   @default("Walk-in Guest")
+  phone     String?
+  orders    Order[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Order {
+  id          String      @id @default(auto()) @map("_id") @db.ObjectId
+  tableId     String      @db.ObjectId
+  table       Table       @relation(fields: [tableId], references: [id])
+  guestId     String?     @db.ObjectId
+  guest       Guest?      @relation(fields: [guestId], references: [id])
+  status      OrderStatus @default(open)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  totalAmount Float       @default(0.0)
+  items       OrderItem[]
+}
+
+model OrderItem {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  orderId   String   @db.ObjectId
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  foodId    String   @db.ObjectId
+  food      Food     @relation(fields: [foodId], references: [id], onDelete: Restrict)
+  quantity  Int      @default(1)
+  unitPrice Float
+  notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
