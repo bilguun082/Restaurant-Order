@@ -3,9 +3,11 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Palette, Check } from "lucide-react";
 import { useTheme } from "@/hooks/useTheme";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export const ThemeSwitcher: React.FC = () => {
   const { themeId, currentPalette, palettes, handleSelectTheme } = useTheme();
+  const { t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -53,7 +55,7 @@ export const ThemeSwitcher: React.FC = () => {
         <div className="absolute right-0 mt-2 w-72 rounded-2xl bg-surface border border-subtle shadow-xl p-2 z-50 animate-in fade-in zoom-in-95 duration-150">
           <div className="px-2.5 py-1.5 border-b border-subtle mb-1">
             <span className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">
-              Color Palette
+              {t.nav.colorPalette}
             </span>
           </div>
 

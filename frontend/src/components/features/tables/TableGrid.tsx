@@ -3,6 +3,7 @@
 import React from "react";
 import { Table } from "@/types";
 import { TableCard } from "./TableCard";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export interface TableGridProps {
   tables: Table[];
@@ -15,21 +16,22 @@ export const TableGrid: React.FC<TableGridProps> = ({
   onSelectTable,
   onToggleStatus,
 }) => {
+  const { t } = useLanguage();
   return (
     <div className="space-y-4">
       {/* Visual Status Legend */}
       <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-ink-muted px-1">
         <span className="flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-sm shadow-emerald-500/50" />
-          Available
+          {t.dashboard.available}
         </span>
         <span className="flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-full bg-amber-500 shadow-sm shadow-amber-500/50" />
-          Occupied
+          {t.dashboard.occupied}
         </span>
         <span className="flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-full bg-blue-500 shadow-sm shadow-blue-500/50" />
-          Reserved
+          {t.dashboard.reserved}
         </span>
       </div>
 

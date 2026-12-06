@@ -13,7 +13,9 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { useBackendHealth } from "@/hooks/useBackendHealth";
+import { useLanguage } from "@/hooks/useLanguage";
 import { ThemeSwitcher } from "./ThemeSwitcher";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 
 export interface NavItem {
   label: string;
@@ -24,12 +26,13 @@ export interface NavItem {
 export const Navbar: React.FC = () => {
   const pathname = usePathname();
   const { isOnline } = useBackendHealth(10000);
+  const { t } = useLanguage();
 
   const navItems: NavItem[] = [
-    { label: "Table Dashboard", href: "/", icon: LayoutDashboard },
-    { label: "Menu Management", href: "/menu", icon: BookOpen },
-    { label: "Order History", href: "/orders", icon: Receipt },
-    { label: "API & GraphQL", href: "/api-explorer", icon: Code2 },
+    { label: t.nav.tableDashboard, href: "/", icon: LayoutDashboard },
+    { label: t.nav.menuManagement, href: "/menu", icon: BookOpen },
+    { label: t.nav.orderHistory, href: "/orders", icon: Receipt },
+    { label: t.nav.apiExplorer, href: "/api-explorer", icon: Code2 },
   ];
 
   return (
@@ -45,7 +48,7 @@ export const Navbar: React.FC = () => {
               <span className="text-lg font-bold tracking-tight text-ink block leading-tight">
                 Tavola<span className="text-brand-600">POS</span>
               </span>
-              <span className="text-xs text-ink-muted block">Restaurant Ordering System</span>
+              <span className="text-xs text-ink-muted block">{t.nav.appSubtitle}</span>
             </div>
           </Link>
 
@@ -71,24 +74,25 @@ export const Navbar: React.FC = () => {
             })}
           </nav>
 
-          {/* Right Controls: Palette Switcher & Health Status */}
-          <div className="flex items-center gap-2.5 text-xs">
+          {/* Right Controls: Language Switcher, Palette Switcher & Health Status */}
+          <div className="flex items-center gap-2 text-xs">
+            <LanguageSwitcher />
             <ThemeSwitcher />
 
             {isOnline === null ? (
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-surface-muted text-ink-muted font-medium">
                 <span className="w-2 h-2 rounded-full bg-ink-muted animate-pulse" />
-                <span className="hidden sm:inline">Connecting...</span>
+                <span className="hidden lg:inline">{t.nav.connecting}</span>
               </span>
             ) : isOnline ? (
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-emerald-500/10 text-emerald-600 font-medium border border-emerald-500/20">
                 <CheckCircle2 className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">API & DB Online</span>
+                <span className="hidden lg:inline">{t.nav.apiOnline}</span>
               </span>
             ) : (
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-rose-500/10 text-rose-600 font-medium border border-rose-500/20">
                 <AlertCircle className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">API Offline (:4000)</span>
+                <span className="hidden lg:inline">{t.nav.apiOffline}</span>
               </span>
             )}
           </div>

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Order } from "@/types";
 import { Search, RefreshCw, AlertCircle } from "lucide-react";
 import { useOrders } from "@/hooks/useOrders";
+import { useLanguage } from "@/hooks/useLanguage";
 import { Button } from "@/components/common/Button";
 import { Input } from "@/components/common/Input";
 import { OrderHistoryTable } from "@/components/features/orders/OrderHistoryTable";
@@ -26,13 +27,14 @@ export default function OrdersPage() {
   } = useOrders("all");
 
   const [selectedReceiptOrder, setSelectedReceiptOrder] = useState<Order | null>(null);
+  const { t } = useLanguage();
 
   const statusTabs = [
-    { label: "All Orders", value: "all" },
-    { label: "Open", value: "open" },
-    { label: "In Progress", value: "in_progress" },
-    { label: "Completed", value: "completed" },
-    { label: "Cancelled", value: "cancelled" },
+    { label: t.orders.allOrders, value: "all" },
+    { label: t.orders.open, value: "open" },
+    { label: t.orders.inProgress, value: "in_progress" },
+    { label: t.orders.completed, value: "completed" },
+    { label: t.orders.cancelled, value: "cancelled" },
   ];
 
   return (
@@ -41,10 +43,10 @@ export default function OrdersPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-ink">
-            Order History & Bills
+            {t.orders.title}
           </h1>
           <p className="text-sm text-ink-muted">
-            Comprehensive history of all dine-in bills, receipts, and order states
+            {t.orders.subtitle}
           </p>
         </div>
 
@@ -55,7 +57,7 @@ export default function OrdersPage() {
           leftIcon={<RefreshCw className="w-3.5 h-3.5" />}
           onClick={() => fetchOrders()}
         >
-          Refresh Orders
+          {t.orders.refreshOrders}
         </Button>
       </div>
 
@@ -70,7 +72,7 @@ export default function OrdersPage() {
       <div className="bg-surface p-4 rounded-2xl border border-subtle shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex-1 max-w-md">
           <Input
-            placeholder="Search by Guest, Table number, or Order ID..."
+            placeholder={t.orders.searchPlaceholder}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             leftElement={<Search className="w-4 h-4" />}

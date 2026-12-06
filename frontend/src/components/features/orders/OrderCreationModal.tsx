@@ -9,6 +9,7 @@ import { Select } from "@/components/common/Select";
 import { Button } from "@/components/common/Button";
 import { formatCurrency } from "@/utils/formatters";
 import { calculateOrderTotal, calculateTotalItemsCount } from "@/utils/calculations";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export interface SelectedOrderItem {
   foodId: string;
@@ -42,8 +43,9 @@ export const OrderCreationModal: React.FC<OrderCreationModalProps> = ({
   foods,
   categories,
 }) => {
+  const { t } = useLanguage();
   const [selectedTableId, setSelectedTableId] = useState<string>("");
-  const [guestName, setGuestName] = useState<string>("Walk-in Guest");
+  const [guestName, setGuestName] = useState<string>("");
   const [guestPhone, setGuestPhone] = useState<string>("");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [orderItems, setOrderItems] = useState<SelectedOrderItem[]>([]);
@@ -56,11 +58,11 @@ export const OrderCreationModal: React.FC<OrderCreationModalProps> = ({
     } else if (tables.length > 0) {
       setSelectedTableId(tables[0].id);
     }
-    setGuestName("Walk-in Guest");
+    setGuestName(t.dashboard.walkInGuest);
     setGuestPhone("");
     setOrderItems([]);
     setErrorMessage(null);
-  }, [initialTable, tables, isOpen]);
+  }, [initialTable, tables, isOpen, t]);
 
   const handleAddFoodItem = (food: Food) => {
     setOrderItems((prev) => {
@@ -114,11 +116,11 @@ export const OrderCreationModal: React.FC<OrderCreationModalProps> = ({
 
   const handleSubmit = async (settleImmediately: boolean = false) => {
     if (!selectedTableId) {
-      setErrorMessage("Please select a dining table.");
+      setErrorMessage(t.orders.selectTableRequired);
       return;
     }
     if (orderItems.length === 0) {
-      setErrorMessage("Please select at least one item from the menu.");
+      setErrorMessage(t.orders.selectItemsRequired);
       return;
     }
 
@@ -128,7 +130,7 @@ export const OrderCreationModal: React.FC<OrderCreationModalProps> = ({
     try {
       await onSaveOrder({
         tableId: selectedTableId,
-        guestName: guestName.trim() || "Walk-in Guest",
+        guestName: guestName.trim() || t.dashboard.walkInGuest,
         guestPhone: guestPhone.trim() || undefined,
         items: orderItems.map((item) => ({
           foodId: item.foodId,
@@ -139,7 +141,7 @@ export const OrderCreationModal: React.FC<OrderCreationModalProps> = ({
       });
       onClose();
     } catch (err: any) {
-      setErrorMessage(err.message || "Failed to submit order");
+      setErrorMessage(err.message || t.orders.genericError);
     } finally {
       setIsSubmitting(false);
     }
@@ -151,17 +153,17 @@ export const OrderCreationModal: React.FC<OrderCreationModalProps> = ({
     return f.categoryId === selectedCategory;
   });
 
-  const tableOptions = tables.map((t) => ({
-    value: t.id,
-    label: `Table ${t.tableNumber} (${t.capacity}p - ${t.status})`,
+  const tableOptions = tables.map((table) => ({
+    value: table.id,
+    label: `${t.dashboard.tableLabel} ${table.tableNumber} (${table.capacity}p - ${table.status})`,
   }));
 
   return (
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title="Create New Order"
-      description="Select dishes, assign table & guest, and review live order total."
+      title={t.orders.createNewOrder}
+      description={t.orders.createOrderDesc}
       maxWidth="4xl"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 flex-1 overflow-hidden">
@@ -177,7 +179,7 @@ export const OrderCreationModal: React.FC<OrderCreationModalProps> = ({
                   : "bg-surface text-ink-muted hover:bg-surface-muted border border-subtle"
               }`}
             >
-              All Items
+              {t.menu.allItems}
             </button>
             {categories.map((c) => (
               <button
@@ -198,7 +200,7 @@ export const OrderCreationModal: React.FC<OrderCreationModalProps> = ({
           <div className="flex-1 overflow-y-auto pr-1 space-y-2 max-h-[360px] lg:max-h-[440px]">
             {filteredFoods.length === 0 ? (
               <div className="text-center py-12 text-ink-muted text-sm">
-                No available items in this category.
+                {t.orders.noAvailableItems}
               </div>
             ) : (
               filteredFoods.map((food) => (
@@ -212,7 +214,7 @@ export const OrderCreationModal: React.FC<OrderCreationModalProps> = ({
                       {food.name}
                     </h4>
                     <span className="text-xs text-ink-muted font-medium">
-                      {food.category?.name || "Dish"}
+                      {food.category?.name || t.menu.uncategorized}
                     </span>
                   </div>
                   <div className="flex items-center gap-3">
@@ -243,24 +245,24 @@ export const OrderCreationModal: React.FC<OrderCreationModalProps> = ({
 
             <div className="grid grid-cols-2 gap-3">
               <Select
-                label="Dining Table"
+                label={t.orders.diningTable}
                 value={selectedTableId}
                 options={tableOptions}
                 onChange={(e) => setSelectedTableId(e.target.value)}
               />
 
               <Input
-                label="Guest Name"
+                label={t.orders.guestName}
                 value={guestName}
                 onChange={(e) => setGuestName(e.target.value)}
-                placeholder="Walk-in Guest"
+                placeholder={t.dashboard.walkInGuest}
               />
             </div>
 
             <div className="border-t border-subtle pt-3">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs font-bold uppercase tracking-wider text-ink">
-                  Order Items ({totalItemCount})
+                  {t.orders.orderItems} ({totalItemCount})
                 </span>
                 {orderItems.length > 0 && (
                   <button
@@ -268,7 +270,7 @@ export const OrderCreationModal: React.FC<OrderCreationModalProps> = ({
                     onClick={() => setOrderItems([])}
                     className="text-xs text-rose-500 hover:text-rose-600 font-medium"
                   >
-                    Clear All
+                    {t.orders.clearAll}
                   </button>
                 )}
               </div>
@@ -276,7 +278,7 @@ export const OrderCreationModal: React.FC<OrderCreationModalProps> = ({
               {orderItems.length === 0 ? (
                 <div className="text-center py-10 border border-dashed border-subtle rounded-xl bg-surface-muted/40">
                   <p className="text-xs text-ink-muted font-medium">
-                    No items selected yet. Click dishes on the left to add.
+                    {t.orders.noItemsSelected}
                   </p>
                 </div>
               ) : (
@@ -334,7 +336,7 @@ export const OrderCreationModal: React.FC<OrderCreationModalProps> = ({
                         type="text"
                         value={item.notes}
                         onChange={(e) => handleUpdateNotes(idx, e.target.value)}
-                        placeholder="Special instructions (e.g. No onions)"
+                        placeholder={t.orders.specialNotesPlaceholder}
                         className="w-full px-2 py-1 text-ink bg-surface border border-subtle rounded text-[11px] focus:outline-none focus:border-brand-500 placeholder:text-ink-muted/60"
                       />
                     </div>
@@ -346,7 +348,7 @@ export const OrderCreationModal: React.FC<OrderCreationModalProps> = ({
 
           <div className="pt-4 border-t border-subtle space-y-3 mt-2">
             <div className="flex items-baseline justify-between px-1">
-              <span className="text-sm font-semibold text-ink-muted">Total Amount:</span>
+              <span className="text-sm font-semibold text-ink-muted">{t.orders.totalAmount}</span>
               <span className="text-2xl font-extrabold text-ink tracking-tight tabular-nums">
                 {formatCurrency(runningTotal)}
               </span>
@@ -361,7 +363,7 @@ export const OrderCreationModal: React.FC<OrderCreationModalProps> = ({
                 leftIcon={<ShoppingBag className="w-4 h-4" />}
                 onClick={() => handleSubmit(false)}
               >
-                Save Order
+                {t.orders.saveOrder}
               </Button>
 
               <Button
@@ -372,7 +374,7 @@ export const OrderCreationModal: React.FC<OrderCreationModalProps> = ({
                 leftIcon={<CheckCircle className="w-4 h-4" />}
                 onClick={() => handleSubmit(true)}
               >
-                Close & Settle Bill
+                {t.orders.closeAndSettleBill}
               </Button>
             </div>
           </div>

@@ -6,6 +6,7 @@ import { Modal } from "@/components/common/Modal";
 import { Input } from "@/components/common/Input";
 import { Select } from "@/components/common/Select";
 import { Button } from "@/components/common/Button";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export interface FoodFormData {
   name: string;
@@ -29,6 +30,7 @@ export const FoodFormModal: React.FC<FoodFormModalProps> = ({
   food,
   categories,
 }) => {
+  const { t } = useLanguage();
   const [name, setName] = useState<string>("");
   const [price, setPrice] = useState<string>("");
   const [categoryId, setCategoryId] = useState<string>("");
@@ -96,8 +98,8 @@ export const FoodFormModal: React.FC<FoodFormModalProps> = ({
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title={food ? "Edit Menu Item" : "Add New Food Item"}
-      description="Configure dish name, price, category, and availability status."
+      title={food ? t.menu.editFoodTitle : t.menu.addFoodTitle}
+      description={t.menu.foodFormDesc}
       maxWidth="md"
     >
       <form onSubmit={handleSubmit} className="p-6 space-y-4">
@@ -108,7 +110,7 @@ export const FoodFormModal: React.FC<FoodFormModalProps> = ({
         )}
 
         <Input
-          label="Food Item Name"
+          label={t.menu.foodNameLabel}
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="e.g. Margherita Pizza"
@@ -117,7 +119,7 @@ export const FoodFormModal: React.FC<FoodFormModalProps> = ({
 
         <div className="grid grid-cols-2 gap-4">
           <Input
-            label="Price ($)"
+            label={t.menu.priceLabel}
             type="number"
             step="0.25"
             min="0.25"
@@ -128,7 +130,7 @@ export const FoodFormModal: React.FC<FoodFormModalProps> = ({
           />
 
           <Select
-            label="Category"
+            label={t.menu.categoryLabel}
             value={categoryId}
             options={categoryOptions}
             onChange={(e) => setCategoryId(e.target.value)}
@@ -145,18 +147,18 @@ export const FoodFormModal: React.FC<FoodFormModalProps> = ({
               className="w-4 h-4 rounded border-subtle accent-brand-600 cursor-pointer"
             />
             <span className="text-sm font-medium text-ink">
-              Item is available for ordering
+              {t.menu.isAvailableLabel}
             </span>
           </label>
         </div>
 
         <div className="flex items-center justify-end gap-3 pt-4 border-t border-subtle">
           <Button type="button" variant="outline" onClick={onClose}>
-            Cancel
+            {t.menu.cancel}
           </Button>
 
           <Button type="submit" variant="primary" isLoading={isSubmitting}>
-            {food ? "Save Changes" : "Create Item"}
+            {food ? t.menu.saveChanges : t.menu.createItem}
           </Button>
         </div>
       </form>

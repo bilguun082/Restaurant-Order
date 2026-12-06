@@ -5,6 +5,7 @@ import { Table, Order } from "@/types";
 import { Users, Plus, RefreshCw, DollarSign, CheckCircle2, Clock } from "lucide-react";
 import { useTables } from "@/hooks/useTables";
 import { useMenu } from "@/hooks/useMenu";
+import { useLanguage } from "@/hooks/useLanguage";
 import { MetricCard } from "@/components/common/MetricCard";
 import { Button } from "@/components/common/Button";
 import { TableGrid } from "@/components/features/tables/TableGrid";
@@ -32,6 +33,7 @@ export default function DashboardPage() {
   } = useTables(10000);
 
   const { foods, categories } = useMenu();
+  const { t } = useLanguage();
 
   // Dialog & Drawer UI States
   const [isOrderModalOpen, setIsOrderModalOpen] = useState<boolean>(false);
@@ -90,10 +92,10 @@ export default function DashboardPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-ink">
-            Table Floor Dashboard
+            {t.dashboard.title}
           </h1>
           <p className="text-sm text-ink-muted">
-            Real-time table occupancy, active orders, and fast bill settlement
+            {t.dashboard.subtitle}
           </p>
         </div>
 
@@ -105,7 +107,7 @@ export default function DashboardPage() {
             leftIcon={<RefreshCw className="w-3.5 h-3.5" />}
             onClick={() => fetchTables()}
           >
-            Refresh
+            {t.dashboard.refresh}
           </Button>
 
           <Button
@@ -117,7 +119,7 @@ export default function DashboardPage() {
               setIsOrderModalOpen(true);
             }}
           >
-            New Order
+            {t.dashboard.newOrder}
           </Button>
         </div>
       </div>
@@ -131,28 +133,28 @@ export default function DashboardPage() {
       {/* KPI Metrics Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <MetricCard
-          label="Total Tables"
+          label={t.dashboard.totalTables}
           value={totalTables}
           icon={<Users className="w-5 h-5 text-slate-600" />}
           variant="neutral"
         />
 
         <MetricCard
-          label="Available"
+          label={t.dashboard.available}
           value={availableCount}
           icon={<CheckCircle2 className="w-5 h-5 text-emerald-600" />}
           variant="success"
         />
 
         <MetricCard
-          label="Occupied"
+          label={t.dashboard.occupied}
           value={occupiedCount}
           icon={<Clock className="w-5 h-5 text-amber-600" />}
           variant="warning"
         />
 
         <MetricCard
-          label="Active Running Bills"
+          label={t.dashboard.activeRunningBills}
           value={formatCurrency(totalActiveRevenue)}
           icon={<DollarSign className="w-5 h-5 text-amber-600" />}
           variant="neutral"

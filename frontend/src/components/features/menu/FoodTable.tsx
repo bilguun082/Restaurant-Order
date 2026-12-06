@@ -5,6 +5,7 @@ import { Food } from "@/types";
 import { Edit, Trash2, CheckCircle2, XCircle } from "lucide-react";
 import { Button } from "@/components/common/Button";
 import { formatCurrency } from "@/utils/formatters";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export interface FoodTableProps {
   foods: Food[];
@@ -19,24 +20,25 @@ export const FoodTable: React.FC<FoodTableProps> = ({
   onEditFood,
   onDeleteFood,
 }) => {
+  const { t } = useLanguage();
   return (
     <div className="bg-surface rounded-2xl border border-subtle shadow-sm overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
           <thead className="bg-surface-muted/80 border-b border-subtle text-ink-muted font-bold uppercase tracking-wider">
             <tr>
-              <th className="px-6 py-4">Item Name</th>
-              <th className="px-6 py-4">Category</th>
-              <th className="px-6 py-4">Price</th>
-              <th className="px-6 py-4">Availability</th>
-              <th className="px-6 py-4 text-right">Actions</th>
+              <th className="px-6 py-4">{t.menu.itemName}</th>
+              <th className="px-6 py-4">{t.menu.category}</th>
+              <th className="px-6 py-4">{t.menu.price}</th>
+              <th className="px-6 py-4">{t.menu.availability}</th>
+              <th className="px-6 py-4 text-right">{t.menu.actions}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-subtle">
             {foods.length === 0 ? (
               <tr>
                 <td colSpan={5} className="px-6 py-12 text-center text-ink-muted">
-                  No food items match your filter criteria.
+                  {t.menu.noMenuItems}
                 </td>
               </tr>
             ) : (
@@ -74,12 +76,12 @@ export const FoodTable: React.FC<FoodTableProps> = ({
                       {food.isAvailable ? (
                         <>
                           <CheckCircle2 className="w-3.5 h-3.5" />
-                          Available
+                          {t.menu.available}
                         </>
                       ) : (
                         <>
                           <XCircle className="w-3.5 h-3.5" />
-                          Sold Out
+                          {t.menu.soldOut}
                         </>
                       )}
                     </button>
@@ -93,7 +95,7 @@ export const FoodTable: React.FC<FoodTableProps> = ({
                         leftIcon={<Edit className="w-3.5 h-3.5" />}
                         onClick={() => onEditFood(food)}
                       >
-                        Edit
+                        {t.menu.edit}
                       </Button>
 
                       <Button
@@ -103,7 +105,7 @@ export const FoodTable: React.FC<FoodTableProps> = ({
                         onClick={() => onDeleteFood(food)}
                         className="hover:bg-rose-500/10 hover:text-rose-600"
                       >
-                        Delete
+                        {t.menu.delete}
                       </Button>
                     </div>
                   </td>

@@ -7,6 +7,7 @@ import { Modal } from "@/components/common/Modal";
 import { Button } from "@/components/common/Button";
 import { Badge, BadgeVariant } from "@/components/common/Badge";
 import { formatCurrency, formatDateTime } from "@/utils/formatters";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export interface OrderReceiptModalProps {
   isOpen: boolean;
@@ -19,6 +20,7 @@ export const OrderReceiptModal: React.FC<OrderReceiptModalProps> = ({
   onClose,
   order,
 }) => {
+  const { t } = useLanguage();
   if (!order) return null;
 
   const getBadgeVariant = (status: OrderStatus): BadgeVariant => {
@@ -44,8 +46,8 @@ export const OrderReceiptModal: React.FC<OrderReceiptModalProps> = ({
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title={`Bill Receipt #${order.id.slice(-6)}`}
-      description="Itemized bill with snapshot pricing and tax details."
+      title={`${t.orders.billReceipt} #${order.id.slice(-6)}`}
+      description={t.orders.receiptDesc}
       maxWidth="md"
     >
       <div className="p-6 space-y-4 max-h-[70vh] overflow-y-auto">
@@ -87,22 +89,22 @@ export const OrderReceiptModal: React.FC<OrderReceiptModalProps> = ({
 
         <div className="space-y-1.5 text-xs text-ink-muted">
           <div className="flex justify-between">
-            <span>Subtotal:</span>
+            <span>{t.orders.subtotal}</span>
             <span className="font-semibold text-ink tabular-nums">{formatCurrency(order.totalAmount)}</span>
           </div>
           <div className="flex justify-between">
-            <span>Tax (Included):</span>
+            <span>{t.orders.taxIncluded}</span>
             <span className="font-semibold text-ink tabular-nums">{formatCurrency(0)}</span>
           </div>
           <div className="flex justify-between text-base font-black text-ink pt-2 border-t border-subtle">
-            <span>Total Due:</span>
+            <span>{t.orders.totalDue}</span>
             <span className="tabular-nums">{formatCurrency(order.totalAmount)}</span>
           </div>
         </div>
 
         <div className="text-center pt-2">
           <Badge variant={getBadgeVariant(order.status)}>
-            Status: {order.status}
+            {t.orders.statusPrefix} {order.status}
           </Badge>
         </div>
       </div>
@@ -114,11 +116,11 @@ export const OrderReceiptModal: React.FC<OrderReceiptModalProps> = ({
           leftIcon={<Printer className="w-3.5 h-3.5" />}
           onClick={handlePrint}
         >
-          Print Receipt
+          {t.orders.printReceipt}
         </Button>
 
         <Button type="button" variant="secondary" onClick={onClose}>
-          Done
+          {t.orders.done}
         </Button>
       </div>
     </Modal>

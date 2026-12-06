@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Food } from "@/types";
 import { AlertCircle } from "lucide-react";
 import { useMenu } from "@/hooks/useMenu";
+import { useLanguage } from "@/hooks/useLanguage";
 import { MenuHeaderTabs } from "@/components/features/menu/MenuHeaderTabs";
 import { MenuEditorialGrid } from "@/components/features/menu/MenuEditorialGrid";
 import { FoodTable } from "@/components/features/menu/FoodTable";
@@ -33,6 +34,7 @@ export default function MenuManagementPage() {
   } = useMenu();
 
   const [viewMode, setViewMode] = useState<"editorial" | "table">("editorial");
+  const { t } = useLanguage();
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [editingFood, setEditingFood] = useState<Food | null>(null);
 
@@ -56,11 +58,7 @@ export default function MenuManagementPage() {
   };
 
   const handleConfirmDelete = (food: Food) => {
-    if (
-      confirm(
-        `Are you sure you want to delete "${food.name}"? If it has order history, it will be safely soft-deleted.`
-      )
-    ) {
+    if (confirm(t.menu.deleteConfirm)) {
       handleDeleteFood(food);
     }
   };

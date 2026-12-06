@@ -6,6 +6,7 @@ import { Users, ArrowUpRight, UserCheck } from "lucide-react";
 import { Badge } from "@/components/common/Badge";
 import { formatCurrency } from "@/utils/formatters";
 import { calculateTotalItemsCount } from "@/utils/calculations";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export interface TableCardProps {
   table: Table;
@@ -18,9 +19,15 @@ export const TableCard: React.FC<TableCardProps> = ({
   onSelectTable,
   onToggleStatus,
 }) => {
+  const { t } = useLanguage();
   const isOccupied = table.status === "occupied";
   const isAvailable = table.status === "available";
   const isReserved = table.status === "reserved";
+  const statusLabel = isOccupied
+    ? t.dashboard.occupied
+    : isAvailable
+    ? t.dashboard.available
+    : t.dashboard.reserved;
 
   const activeOrder = table.orders && table.orders.length > 0 ? table.orders[0] : null;
 
@@ -51,7 +58,7 @@ export const TableCard: React.FC<TableCardProps> = ({
         <div className="flex items-start justify-between">
           <div>
             <span className="text-[11px] font-bold text-ink-muted uppercase tracking-widest block">
-              Table
+              {t.dashboard.tableLabel}
             </span>
             <h3 className="text-3xl font-black text-ink leading-none tabular-nums mt-0.5">
               {table.tableNumber}
@@ -59,13 +66,13 @@ export const TableCard: React.FC<TableCardProps> = ({
           </div>
 
           <Badge variant={badgeVariant} dot>
-            {table.status}
+            {statusLabel}
           </Badge>
         </div>
 
         <div className="inline-flex items-center gap-1.5 text-xs text-ink-muted bg-surface-muted px-2.5 py-1 rounded-lg mt-3">
           <Users className="w-3.5 h-3.5" />
-          <span className="font-medium">Seats {table.capacity}</span>
+          <span className="font-medium">{t.dashboard.seatsLabel} {table.capacity}</span>
         </div>
       </div>
 
@@ -76,19 +83,19 @@ export const TableCard: React.FC<TableCardProps> = ({
             <div className="flex items-center justify-between text-xs gap-2">
               <span className="font-semibold text-ink truncate flex items-center gap-1.5">
                 <UserCheck className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                {activeOrder.guest?.name || "Walk-in Guest"}
+                {activeOrder.guest?.name || t.dashboard.walkInGuest}
               </span>
               <span className="font-extrabold text-amber-600 text-sm tabular-nums shrink-0">
                 {formatCurrency(activeOrder.totalAmount)}
               </span>
             </div>
             <p className="text-[11px] text-ink-muted">
-              {calculateTotalItemsCount(activeOrder.items || [])} items ordered
+              {calculateTotalItemsCount(activeOrder.items || [])} {t.dashboard.itemsOrdered}
             </p>
           </div>
         ) : isReserved ? (
           <div className="flex items-center justify-between">
-            <span className="text-xs text-blue-600 font-medium">Table is Reserved</span>
+            <span className="text-xs text-blue-600 font-medium">{t.dashboard.tableReserved}</span>
             <button
               type="button"
               onClick={(e) => {
@@ -97,12 +104,12 @@ export const TableCard: React.FC<TableCardProps> = ({
               }}
               className="text-[11px] font-semibold text-blue-600 underline hover:opacity-80"
             >
-              Seat / Free
+              {t.dashboard.seatFree}
             </button>
           </div>
         ) : (
           <div className="text-xs text-ink-muted italic">
-            Ready for walk-in or new order
+            {t.dashboard.readyForOrder}
           </div>
         )}
       </div>
@@ -111,12 +118,12 @@ export const TableCard: React.FC<TableCardProps> = ({
       <div className="pt-2 border-t border-subtle flex items-center justify-between">
         {isOccupied ? (
           <span className="text-xs font-bold text-amber-600 flex items-center gap-1">
-            View Bill & Settle
+            {t.dashboard.viewBillAndSettle}
             <ArrowUpRight className="w-3.5 h-3.5" />
           </span>
         ) : (
           <span className="text-xs font-bold text-emerald-600 flex items-center gap-1">
-            + Start Order
+            {t.dashboard.startOrder}
           </span>
         )}
 
@@ -129,7 +136,7 @@ export const TableCard: React.FC<TableCardProps> = ({
             }}
             className="text-[10px] text-ink-muted hover:text-ink uppercase font-bold tracking-wider"
           >
-            Set Reserved
+            {t.dashboard.setReserved}
           </button>
         )}
       </div>

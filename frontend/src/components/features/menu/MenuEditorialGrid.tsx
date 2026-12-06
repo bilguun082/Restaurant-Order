@@ -14,6 +14,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { formatCurrency } from "@/utils/formatters";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export interface MenuEditorialGridProps {
   foods: Food[];
@@ -48,10 +49,11 @@ export const MenuEditorialGrid: React.FC<MenuEditorialGridProps> = ({
   onEditFood,
   onDeleteFood,
 }) => {
+  const { t } = useLanguage();
   if (foods.length === 0) {
     return (
       <div className="bg-surface rounded-2xl border border-subtle p-12 text-center text-sm text-ink-muted">
-        No menu items match the selected category or filter.
+        {t.menu.noMenuItems}
       </div>
     );
   }
@@ -75,7 +77,7 @@ export const MenuEditorialGrid: React.FC<MenuEditorialGridProps> = ({
                 <Icon className="w-6 h-6 text-brand-600" />
                 {isSoldOut && (
                   <span className="absolute inset-x-0 bottom-0 bg-rose-600/90 text-white text-[9px] font-bold uppercase tracking-wider text-center py-0.5">
-                    Sold Out
+                    {t.menu.soldOut}
                   </span>
                 )}
               </div>
@@ -96,14 +98,14 @@ export const MenuEditorialGrid: React.FC<MenuEditorialGridProps> = ({
                 {/* Bottom Row: Category Subtitle & Management Controls */}
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs text-ink-muted uppercase tracking-wider font-medium truncate">
-                    {food.category?.name || "Uncategorized"}
+                    {food.category?.name || t.menu.uncategorized}
                   </span>
 
                   <div className="flex items-center gap-1.5 shrink-0">
                     <button
                       type="button"
                       onClick={() => onToggleAvailability(food)}
-                      title={food.isAvailable ? "Mark as Sold Out" : "Mark as Available"}
+                      title={food.isAvailable ? t.menu.soldOut : t.menu.available}
                       className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border transition ${
                         food.isAvailable
                           ? "bg-emerald-500/10 text-emerald-600 border-emerald-500/25 hover:bg-emerald-500/20"
@@ -113,12 +115,12 @@ export const MenuEditorialGrid: React.FC<MenuEditorialGridProps> = ({
                       {food.isAvailable ? (
                         <>
                           <CheckCircle2 className="w-3 h-3" />
-                          Available
+                          {t.menu.available}
                         </>
                       ) : (
                         <>
                           <XCircle className="w-3 h-3" />
-                          Sold Out
+                          {t.menu.soldOut}
                         </>
                       )}
                     </button>

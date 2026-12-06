@@ -7,6 +7,7 @@ import { Badge } from "@/components/common/Badge";
 import { Button } from "@/components/common/Button";
 import { formatCurrency, formatTimeOnly } from "@/utils/formatters";
 import { apiService } from "@/services/api";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export interface OrderSummaryDrawerProps {
   isOpen: boolean;
@@ -27,6 +28,7 @@ export const OrderSummaryDrawer: React.FC<OrderSummaryDrawerProps> = ({
   onOrderUpdated,
   onSettleBill,
 }) => {
+  const { t } = useLanguage();
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isAddingItem, setIsAddingItem] = useState<boolean>(false);
@@ -37,7 +39,7 @@ export const OrderSummaryDrawer: React.FC<OrderSummaryDrawerProps> = ({
   if (!isOpen || !table || !order) return null;
 
   const handleSettle = async () => {
-    if (!confirm(`Settle bill for Table ${table.tableNumber} and mark table as Available?`)) {
+    if (!confirm(t.orders.settleConfirm)) {
       return;
     }
 
@@ -47,7 +49,7 @@ export const OrderSummaryDrawer: React.FC<OrderSummaryDrawerProps> = ({
       await onSettleBill(order.id);
       onClose();
     } catch (err: any) {
-      setErrorMessage(err.message || "Failed to settle bill");
+      setErrorMessage(err.message || t.orders.genericError);
     } finally {
       setIsLoading(false);
     }
@@ -88,7 +90,7 @@ export const OrderSummaryDrawer: React.FC<OrderSummaryDrawerProps> = ({
       setItemNotes("");
       onOrderUpdated();
     } catch (err: any) {
-      setErrorMessage(err.message || "Failed to update order items");
+      setErrorMessage(err.message || t.orders.genericError);
     } finally {
       setIsLoading(false);
     }
@@ -107,13 +109,13 @@ export const OrderSummaryDrawer: React.FC<OrderSummaryDrawerProps> = ({
         }));
 
       if (newItems.length === 0) {
-        throw new Error("Orders must contain at least one item. To cancel, please use cancellation.");
+        throw new Error(t.orders.cannotRemoveLastItem);
       }
 
       await apiService.updateOrder(order.id, { items: newItems });
       onOrderUpdated();
     } catch (err: any) {
-      setErrorMessage(err.message || "Failed to remove item");
+      setErrorMessage(err.message || t.orders.genericError);
     } finally {
       setIsLoading(false);
     }
@@ -129,18 +131,18 @@ export const OrderSummaryDrawer: React.FC<OrderSummaryDrawerProps> = ({
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-lg font-bold text-ink">
-                Table {table.tableNumber} Order Summary
+                {t.dashboard.tableLabel} {table.tableNumber} — {t.orders.orderSummaryTitle}
               </h2>
               <Badge variant="warning">{order.status}</Badge>
             </div>
             <p className="text-xs text-ink-muted mt-0.5">
-              Guest: <span className="font-semibold text-ink">{order.guest?.name || "Walk-in Guest"}</span>
+              {t.orders.guestCol}: <span className="font-semibold text-ink">{order.guest?.name || t.dashboard.walkInGuest}</span>
               {order.guest?.phone ? ` • ${order.guest.phone}` : ""}
             </p>
           </div>
           <button
             onClick={onClose}
-            aria-label="Close summary drawer"
+            aria-label={t.orders.closeDrawer}
             className="p-1.5 rounded-lg text-ink-muted hover:text-ink hover:bg-surface-muted transition"
           >
             <X className="w-5 h-5" />
@@ -158,21 +160,21 @@ export const OrderSummaryDrawer: React.FC<OrderSummaryDrawerProps> = ({
 
           <div className="grid grid-cols-2 gap-2 text-xs bg-surface-muted/60 p-3 rounded-xl border border-subtle">
             <div>
-              <span className="text-ink-muted block">Opened At:</span>
+              <span className="text-ink-muted block">{t.orders.openedAt}</span>
               <span className="font-medium text-ink">
                 {formatTimeOnly(order.createdAt)}
               </span>
             </div>
             <div>
-              <span className="text-ink-muted block">Table Capacity:</span>
-              <span className="font-medium text-ink">{table.capacity} Guests</span>
+              <span className="text-ink-muted block">{t.orders.tableCapacity}</span>
+              <span className="font-medium text-ink">{table.capacity} {t.orders.guests}</span>
             </div>
           </div>
 
           <div>
             <div className="flex items-center justify-between mb-2">
               <h3 className="text-xs font-bold uppercase tracking-wider text-ink">
-                Current Bill Items
+                {t.orders.currentBillItems}
               </h3>
               <button
                 type="button"
@@ -180,7 +182,7 @@ export const OrderSummaryDrawer: React.FC<OrderSummaryDrawerProps> = ({
                 className="text-xs font-semibold text-brand-600 hover:text-brand-700 flex items-center gap-1"
               >
                 <Plus className="w-3.5 h-3.5" />
-                {isAddingItem ? "Cancel Add" : "Add Items"}
+                {isAddingItem ? t.orders.cancelAdd : t.orders.addItems}
               </button>
             </div>
 
@@ -189,14 +191,14 @@ export const OrderSummaryDrawer: React.FC<OrderSummaryDrawerProps> = ({
                 onSubmit={handleAddItem}
                 className="p-3 mb-3 bg-brand-50/40 border border-brand-200 rounded-xl space-y-2.5 text-xs animate-in fade-in"
               >
-                <span className="font-bold text-brand-700 block">Add Item to Order:</span>
+                <span className="font-bold text-brand-700 block">{t.orders.addItemToOrder}</span>
                 <select
                   value={selectedFoodId}
                   onChange={(e) => setSelectedFoodId(e.target.value)}
                   className="w-full px-2.5 py-1.5 rounded-lg border border-subtle bg-surface text-ink text-xs font-medium"
                   required
                 >
-                  <option value="">-- Choose Food --</option>
+                  <option value="">{t.orders.chooseFood}</option>
                   {availableFoods.map((f) => (
                     <option key={f.id} value={f.id}>
                       {f.name} ({formatCurrency(f.price)})
@@ -206,7 +208,7 @@ export const OrderSummaryDrawer: React.FC<OrderSummaryDrawerProps> = ({
 
                 <div className="flex items-center gap-2">
                   <div className="flex items-center gap-1">
-                    <span className="text-ink-muted">Qty:</span>
+                    <span className="text-ink-muted">{t.orders.qty}</span>
                     <input
                       type="number"
                       min="1"
@@ -218,7 +220,7 @@ export const OrderSummaryDrawer: React.FC<OrderSummaryDrawerProps> = ({
                   </div>
                   <input
                     type="text"
-                    placeholder="Notes (optional)"
+                    placeholder={t.orders.notesOptional}
                     value={itemNotes}
                     onChange={(e) => setItemNotes(e.target.value)}
                     className="flex-1 px-2 py-1 rounded border border-subtle bg-surface text-ink text-xs"
@@ -228,7 +230,7 @@ export const OrderSummaryDrawer: React.FC<OrderSummaryDrawerProps> = ({
                     disabled={isLoading || !selectedFoodId}
                     className="px-3 py-1 bg-brand-600 hover:bg-brand-700 text-white rounded font-medium disabled:opacity-50"
                   >
-                    Add
+                    {t.orders.add}
                   </button>
                 </div>
               </form>
@@ -240,7 +242,7 @@ export const OrderSummaryDrawer: React.FC<OrderSummaryDrawerProps> = ({
                   <div className="flex-1 pr-2">
                     <div className="flex items-baseline gap-1.5">
                       <span className="font-bold text-ink tabular-nums">{item.quantity}x</span>
-                      <span className="font-medium text-ink">{item.food?.name || "Dish"}</span>
+                      <span className="font-medium text-ink">{item.food?.name || t.menu.uncategorized}</span>
                     </div>
                     {item.notes && (
                       <p className="text-[11px] text-brand-600 italic mt-0.5">
@@ -248,7 +250,7 @@ export const OrderSummaryDrawer: React.FC<OrderSummaryDrawerProps> = ({
                       </p>
                     )}
                     <span className="text-[11px] text-ink-muted tabular-nums">
-                      @ {formatCurrency(item.unitPrice)} each
+                      @ {formatCurrency(item.unitPrice)} {t.orders.priceEach}
                     </span>
                   </div>
 
@@ -260,7 +262,7 @@ export const OrderSummaryDrawer: React.FC<OrderSummaryDrawerProps> = ({
                       type="button"
                       disabled={isLoading || order.items.length <= 1}
                       onClick={() => handleRemoveItem(item.foodId)}
-                      title={order.items.length <= 1 ? "Cannot remove last item" : "Remove item"}
+                      title={order.items.length <= 1 ? t.orders.cannotRemoveLastItem : t.orders.removeItem}
                       className="text-ink-muted hover:text-rose-500 disabled:opacity-30 transition"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -276,15 +278,15 @@ export const OrderSummaryDrawer: React.FC<OrderSummaryDrawerProps> = ({
         <div className="p-5 border-t border-subtle bg-surface-muted/50 space-y-3">
           <div className="space-y-1.5 text-xs text-ink-muted">
             <div className="flex justify-between">
-              <span>Subtotal:</span>
+              <span>{t.orders.subtotal}</span>
               <span className="font-semibold text-ink tabular-nums">{formatCurrency(order.totalAmount)}</span>
             </div>
             <div className="flex justify-between">
-              <span>Taxes & Service (Included):</span>
+              <span>{t.orders.taxIncluded}</span>
               <span className="font-semibold text-ink tabular-nums">{formatCurrency(0)}</span>
             </div>
             <div className="flex justify-between text-base font-extrabold text-ink pt-1 border-t border-subtle">
-              <span>Total Bill:</span>
+              <span>{t.orders.totalBill}</span>
               <span className="tabular-nums">{formatCurrency(order.totalAmount)}</span>
             </div>
           </div>
@@ -299,10 +301,10 @@ export const OrderSummaryDrawer: React.FC<OrderSummaryDrawerProps> = ({
               leftIcon={<CheckCircle className="w-4 h-4" />}
               onClick={handleSettle}
             >
-              Close & Settle Bill
+              {t.orders.closeAndSettleBill}
             </Button>
             <p className="text-[11px] text-ink-muted text-center mt-1.5">
-              Completes order & frees Table {table.tableNumber} as Available
+              {t.orders.completesOrderNote}
             </p>
           </div>
         </div>

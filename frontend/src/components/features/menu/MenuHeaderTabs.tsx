@@ -4,6 +4,7 @@ import React from "react";
 import { Category } from "@/types";
 import { Search, Plus, RefreshCw, LayoutGrid, List } from "lucide-react";
 import { Button } from "@/components/common/Button";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export interface MenuHeaderTabsProps {
   categories: Category[];
@@ -34,10 +35,11 @@ export const MenuHeaderTabs: React.FC<MenuHeaderTabsProps> = ({
   onRefresh,
   onAddFood,
 }) => {
+  const { t } = useLanguage();
   const availabilityPills = [
-    { value: "all", label: "all items" },
-    { value: "available", label: "available" },
-    { value: "unavailable", label: "sold out" },
+    { value: "all", label: t.menu.allItems },
+    { value: "available", label: t.menu.availableFilter },
+    { value: "unavailable", label: t.menu.soldOutFilter },
   ];
 
   return (
@@ -50,7 +52,7 @@ export const MenuHeaderTabs: React.FC<MenuHeaderTabsProps> = ({
             type="text"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Search menu..."
+            placeholder={t.menu.searchMenu}
             className="w-full pl-8 pr-3 py-1.5 text-xs rounded-full border border-subtle bg-surface text-ink placeholder:text-ink-muted/60 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition"
           />
         </div>
@@ -91,7 +93,7 @@ export const MenuHeaderTabs: React.FC<MenuHeaderTabsProps> = ({
             leftIcon={<RefreshCw className="w-3.5 h-3.5" />}
             onClick={onRefresh}
           >
-            Refresh
+            {t.dashboard.refresh}
           </Button>
 
           <Button
@@ -100,7 +102,7 @@ export const MenuHeaderTabs: React.FC<MenuHeaderTabsProps> = ({
             leftIcon={<Plus className="w-3.5 h-3.5" />}
             onClick={onAddFood}
           >
-            Add New Food
+            {t.menu.addNewFood}
           </Button>
         </div>
       </div>
@@ -108,7 +110,7 @@ export const MenuHeaderTabs: React.FC<MenuHeaderTabsProps> = ({
       {/* Centered Editorial Title */}
       <div className="text-center space-y-4 pt-2">
         <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink">
-          The Menu
+          {t.menu.theMenu}
         </h1>
 
         {/* Large Uppercase Category Tabs with Active Underline */}
@@ -122,7 +124,7 @@ export const MenuHeaderTabs: React.FC<MenuHeaderTabsProps> = ({
                 : "border-transparent text-ink-muted hover:text-ink"
             }`}
           >
-            ALL
+            {t.menu.all}
           </button>
 
           {categories.map((cat) => {
