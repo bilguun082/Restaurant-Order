@@ -2,6 +2,8 @@
 
 A production-grade, full-stack **Restaurant Ordering & Point of Sale (POS) System** built with **Next.js (App Router)**, **Tailwind CSS**, **Express.js**, **GraphQL (Apollo Server)**, **Prisma ORM**, and **MongoDB**.
 
+The interface ships in **five languages** (English, Russian, Mongolian, Hungarian, Uzbek) and **five selectable color palettes**, both switchable at runtime from the navbar.
+
 ---
 
 ## 🏛️ Component Architecture Overview
@@ -32,7 +34,7 @@ NYE-Project/
 ├── frontend/
 │   ├── src/
 │   │   ├── app/                     # Next.js App Router container pages
-│   │   │   ├── layout.tsx           # Root layout with top navigation
+│   │   │   ├── layout.tsx           # Root layout: LanguageProvider + top navigation
 │   │   │   ├── page.tsx             # Table Dashboard Container
 │   │   │   ├── menu/page.tsx        # Menu Management Container
 │   │   │   ├── orders/page.tsx      # Order History & Receipts Container
@@ -46,20 +48,28 @@ NYE-Project/
 │   │   │   │   ├── Modal.tsx        # Accessible dialog wrapper with backdrop
 │   │   │   │   └── Select.tsx       # Styled dropdown select component
 │   │   │   └── features/            # Domain-specific presentational components
-│   │   │       ├── navigation/      # App navigation bar with live health ping
+│   │   │       ├── navigation/      # Navbar, LanguageSwitcher & ThemeSwitcher
 │   │   │       ├── tables/          # TableCard & TableGrid components
-│   │   │       ├── menu/            # FoodTable, FoodFilterBar, FoodFormModal
+│   │   │       ├── menu/            # FoodTable, FoodFormModal, MenuEditorialGrid, MenuHeaderTabs
 │   │   │       └── orders/          # OrderCreationModal, OrderSummaryDrawer, OrderHistoryTable, OrderReceiptModal
+│   │   ├── contexts/                # React contexts shared across the app
+│   │   │   └── LanguageContext.tsx  # Active locale, dictionary & persistence
 │   │   ├── hooks/                   # Custom hooks isolating business logic & state
 │   │   │   ├── useBackendHealth.ts  # Decoupled periodic health check polling
+│   │   │   ├── useLanguage.ts       # Locale, translation dictionary & setter
+│   │   │   ├── useTheme.ts          # Active palette & <html data-theme> sync
 │   │   │   ├── useTables.ts         # Table state, active orders, and status transitions
 │   │   │   ├── useMenu.ts           # Food catalog, categories, search, and CRUD
 │   │   │   └── useOrders.ts         # Order history, status filtering, and bill settlement
+│   │   ├── locales/
+│   │   │   └── translations.ts      # TranslationDictionary + en/ru/mn/hu/uz dictionaries
 │   │   ├── services/                # API client services (REST & GraphQL)
 │   │   │   ├── api.ts               # REST fetch wrapper
 │   │   │   └── graphql.ts           # Apollo GraphQL queries & fetcher
 │   │   ├── types/                   # TypeScript interfaces matching Prisma models
-│   │   │   └── index.ts
+│   │   │   ├── i18n.ts              # Locale union & LANGUAGES metadata
+│   │   │   ├── index.ts
+│   │   │   └── theme.ts             # ThemeId union & THEME_PALETTES
 │   │   └── utils/                   # Pure helper functions and formatters
 │   │       ├── calculations.ts      # Order totals and item count math
 │   │       └── formatters.ts        # Currency and localized date formatters
@@ -123,6 +133,49 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
+## 🌐 Languages & Internationalization
+
+The UI is translated end to end into five languages and can be changed at runtime from the globe button in the navbar.
+
+| Code | Language | Native name |
+| ---- | -------- | ----------- |
+| `en` | English | English |
+| `ru` | Russian | Русский |
+| `mn` | Mongolian | Монгол |
+| `hu` | Hungarian | Magyar |
+| `uz` | Uzbek | Oʻzbekcha |
+
+**How it works**
+- `types/i18n.ts` declares the `Locale` union and the `LANGUAGES` metadata (code, English name, native name, short code).
+- `locales/translations.ts` defines the typed `TranslationDictionary` and one complete dictionary per locale in `TRANSLATIONS`. A missing key in any language is a type error, so translations cannot silently fall back.
+- `contexts/LanguageContext.tsx` provides the active dictionary as `t`, persists the selection in `localStorage` under `tavolapos-locale`, and keeps `<html lang="…">` in sync for assistive technology.
+- `hooks/useLanguage.ts` exposes `{ locale, currentLanguage, languages, t, setLocale }` to any client component.
+
+**Adding a language**
+1. Add the code to `Locale` and an entry to `LANGUAGES` in `frontend/src/types/i18n.ts`.
+2. Copy an existing dictionary in `frontend/src/locales/translations.ts`, translate every key, and register it in `TRANSLATIONS`.
+3. The navbar switcher lists it automatically — no other file needs to change.
+
+**Translating a component**: call `const { t } = useLanguage();` and read copy from the dictionary (for example `{t.orders.viewBill}`) instead of writing literal English text.
+
+---
+
+## 🎨 Color Palettes
+
+Five palettes are switchable from the palette button in the navbar and remembered per browser.
+
+| Id | Name | Mood |
+| -- | ---- | ---- |
+| `warm-bistro` | Warm Bistro | Crisp alabaster & saffron amber (default) |
+| `mediterranean-olive` | Mediterranean Olive | Warm linen & Tuscan olive green |
+| `crimson-steakhouse` | Crimson Steakhouse | Soft ivory & rich burgundy |
+| `coastal-teal` | Coastal Teal | Cool sea-mist & deep ocean teal |
+| `midnight-lounge` | Midnight Lounge | Dark obsidian & luminous gold |
+
+Palettes are declared in `frontend/src/types/theme.ts`; `hooks/useTheme.ts` applies the selection as `<html data-theme="…">` and stores it under `tavolapos-theme`. Components style with semantic Tailwind tokens (`bg-app`, `bg-surface`, `text-ink`, `text-ink-muted`, `border-subtle`, `brand-*`) rather than fixed colors, so a new palette only needs another CSS variable block in `app/globals.css`.
+
+---
+
 ## 🧪 Automated Testing & Verification
 
 Run the end-to-end test suite verifying database transactions, status transitions, and GraphQL queries:
@@ -154,3 +207,4 @@ All 10 test scenarios pass:
 2. **Explicit Props Typing**: Every component exports a strictly typed TypeScript interface (e.g. `TableCardProps`, `ButtonProps`).
 3. **Organized Styling**: 100% Tailwind CSS classes with semantic color tokens. Zero messy inline `style={{ ... }}` objects.
 4. **Architectural "Why" Comments**: Explaining non-obvious choices such as snapshot pricing on order items, automatic table status transitions upon settlement, and soft-deletion guarantees.
+5. **Single Source of User-Facing Copy**: Visible text is read from the translation dictionary via `useLanguage()` rather than hardcoded in components, so every screen works in all five languages.
